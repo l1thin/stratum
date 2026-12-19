@@ -1,6 +1,7 @@
 ---
 name: stratum-image-layer-extractor
-description: Extract transparent foreground, object, and OCR text layers from local JPG, PNG, or WebP images using Stratum and export PNG and PSD outputs.
+description: Use when a user wants to decompose a flat graphic, poster, design, or image into separate transparent foreground objects and text layers, remove its background, or export an editable layered PSD. Processes local JPG, PNG, and WebP files using Stratum's computer vision and OCR pipeline.
+
 ---
 
 # Stratum Image Layer Extractor
@@ -92,6 +93,24 @@ Exit codes: `0` success, `2` invalid input or arguments, `3` unsafe or non-empty
 
 On failure, return the JSON `error.code` and `error.message` verbatim and do not claim that output files were generated.
 
+## Agent execution instructions
+
+When a user requests image decomposition:
+
+1. Identify the local image path.
+2. Choose an output directory.
+3. Run the CLI using the required arguments.
+4. Capture and parse the JSON output.
+5. Verify that success is true.
+6. Report the generated PSD, PNG layers, and manifests.
+7. Never claim successful processing if the CLI returns an error.
+
+Example:
+
+python scripts/main.py \
+  --input "/path/to/design.png" \
+  --output "/path/to/output"
+
 ## Limitations
 
 - This is contour and rembg-based extraction, not SAM interactive segmentation.
@@ -99,3 +118,13 @@ On failure, return the JSON `error.code` and `error.message` verbatim and do not
 - OCR accuracy depends on Tesseract/EasyOCR models and image quality.
 - JPEG/WebP inputs are normalized to RGBA PNG internally.
 - `--overwrite` only permits replacement inside the selected output directory; input files are never modified.
+
+## Licensing
+
+Stratum is proprietary software. Its source code and supporting
+materials remain subject to their applicable copyright and licence
+terms.
+
+Agensi purchases grant buyers the personal, non-transferable
+right to use the skill through their connected agent, subject
+to Agensi's platform terms.
